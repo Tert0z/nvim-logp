@@ -1,0 +1,46 @@
+# Neovim plugin .gitignore
+
+# Temporary files
+*.tmp
+*.temp
+*~
+
+# Backup files
+*.bak
+*.backup
+*.orig
+
+# Swap files
+*.swp
+*.swo
+
+# Log files
+*.log
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# IDE files
+.vscode/
+.idea/
+*.sublime-*
+
+# Lua bytecode
+*.luac
+
+# Test coverage
+coverage/
+*.lcov
+
+# Documentation build
+docs/_build/
+
+# Package files
+*.tar.gz
+*.zip
