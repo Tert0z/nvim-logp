@@ -50,18 +50,18 @@ local function get_current_filters(bufnr)
     -- Use provided bufnr, or original buffer if UI is open, or current buffer
     local target_bufnr = bufnr or ui_state.original_bufnr or vim.api.nvim_get_current_buf()
 
-    local manager = require('logp').get_state(target_bufnr).manager
+    local filters = require('logp').get_state(target_bufnr).filters
 
-    if not manager then
+    if not filters then
         return nil, "No filters found for buffer " .. target_bufnr
     end
 
-    local filters = manager.filters
-    if not filters or vim.tbl_isempty(filters) then
+    local f = filters.filters
+    if not f or vim.tbl_isempty(f) then
         return nil, "No filters found for buffer " .. target_bufnr
     end
 
-    return filters, target_bufnr, nil
+    return f, target_bufnr, nil
 end
 
 -- Create the floating window

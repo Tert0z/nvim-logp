@@ -1,7 +1,7 @@
-local BufferFilterManager = {}
-BufferFilterManager.__index = BufferFilterManager
+local Filters = {}
+Filters.__index = Filters
 
-function BufferFilterManager:new(bufnr)
+function Filters:new(bufnr)
     local obj = {
         bufnr = bufnr,
         filters = {},
@@ -13,7 +13,7 @@ function BufferFilterManager:new(bufnr)
     return obj
 end
 
-function BufferFilterManager:filter_by_pattern(pattern)
+function Filters:filter_by_pattern(pattern)
     if not pattern or pattern == "" then
         return nil
     end
@@ -27,7 +27,7 @@ function BufferFilterManager:filter_by_pattern(pattern)
     return nil
 end
 
-function BufferFilterManager:add_filter(pattern)
+function Filters:add_filter(pattern)
     local existing_id = self:filter_by_pattern(pattern)
     if existing_id then
         self:toggle_filter(existing_id)
@@ -71,7 +71,7 @@ function BufferFilterManager:add_filter(pattern)
     return filter_id
 end
 
-function BufferFilterManager:update_matched_lines()
+function Filters:update_matched_lines()
     self.matched_lines = {}
     for _, f in pairs(self.filters) do
         if f.on then
@@ -82,7 +82,7 @@ function BufferFilterManager:update_matched_lines()
     end
 end
 
-function BufferFilterManager:remove_filter(filter_id)
+function Filters:remove_filter(filter_id)
     if not self.filters[filter_id] then
         return false
     end
@@ -93,12 +93,12 @@ function BufferFilterManager:remove_filter(filter_id)
     return true
 end
 
-function BufferFilterManager:clear_all_filters()
+function Filters:clear_all_filters()
     self.filters = {}
     self:update_matched_lines()
 end
 
-function BufferFilterManager:toggle_filter(filter_id)
+function Filters:toggle_filter(filter_id)
     if not self.filters[filter_id] then
         return false
     end
@@ -111,4 +111,4 @@ function BufferFilterManager:toggle_filter(filter_id)
     return true
 end
 
-return BufferFilterManager
+return Filters

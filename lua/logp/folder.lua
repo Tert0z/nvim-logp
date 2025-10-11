@@ -1,8 +1,8 @@
 local Folder = {}
 
-function Folder:new(filter_manager)
+function Folder:new(filters)
     local obj = {
-        manager = filter_manager,
+        filters = filters,
         active = false,
     }
     setmetatable(obj, self)
@@ -27,14 +27,14 @@ end
 
 function Folder:setup_fold_method()
     -- Set fold method to expr and define fold expression
-    vim.api.nvim_buf_set_option(self.manager.bufnr, 'foldmethod', 'expr')
-    vim.api.nvim_buf_set_option(self.manager.bufnr, 'foldexpr', 'LogPFoldExpr(v:lnum)')
+    vim.api.nvim_buf_set_option(self.filters.bufnr, 'foldmethod', 'expr')
+    vim.api.nvim_buf_set_option(self.filters.bufnr, 'foldexpr', 'LogPFoldExpr(v:lnum)')
 
     -- Set fold text
-    vim.api.nvim_buf_set_option(self.manager.bufnr, 'foldtext', 'LogPFoldText()')
+    vim.api.nvim_buf_set_option(self.filters.bufnr, 'foldtext', 'LogPFoldText()')
 
     -- Enable folding
-    vim.api.nvim_buf_set_option(self.manager.bufnr, 'foldenable', true)
+    vim.api.nvim_buf_set_option(self.filters.bufnr, 'foldenable', true)
 end
 
 function Folder:update_folds()
@@ -42,13 +42,13 @@ function Folder:update_folds()
         return
     end
 
-    vim.api.nvim_buf_set_option(self.manager.bufnr, 'foldmethod', 'expr')
+    vim.api.nvim_buf_set_option(self.filters.bufnr, 'foldmethod', 'expr')
 end
 
 function Folder:clear_folds()
     -- Reset fold settings
-    vim.api.nvim_buf_set_option(self.manager.bufnr, 'foldmethod', 'manual')
-    vim.api.nvim_buf_set_option(self.manager.bufnr, 'foldenable', false)
+    vim.api.nvim_buf_set_option(self.filters.bufnr, 'foldmethod', 'manual')
+    vim.api.nvim_buf_set_option(self.filters.bufnr, 'foldenable', false)
 end
 
 function Folder:is_fold_mode_enabled()
@@ -56,7 +56,7 @@ function Folder:is_fold_mode_enabled()
 end
 
 function Folder.LogPFoldExpr(lnum)
-    local matching_lines = require("logp").get_state().manager.matched_lines
+    local matching_lines = require("logp").get_state().filters.matched_lines
 
     if not matching_lines then
         return 0

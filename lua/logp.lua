@@ -10,15 +10,16 @@ function M.get_state(bufnr)
     bufnr = bufnr or vim.api.nvim_get_current_buf()
 
     if not state[bufnr] then
-        local manager = require('logp.buffer_filter_manager'):new(bufnr)
-        local highlighter = require('logp.highlighter'):new(manager)
-        local folder = require('logp.folder'):new(manager)
+        local filters= require('logp.filters'):new(bufnr)
+        local highlighter = require('logp.highlighter'):new(filters)
+        local folder = require('logp.folder'):new(filters)
         state[bufnr] = {
-            manager = manager,
+            filters = filters
+,
             highlighter = highlighter,
             folder = folder,
             -- TODO: re-enable UI
-            --ui = require('logp.filter_ui'):new(manager, highlighter),
+            --ui = require('logp.filter_ui'):new(filters , highlighter),
         }
     end
 
@@ -27,7 +28,7 @@ end
 
 function M.add_filter(pattern, bufnr)
     local s = M.get_state(bufnr)
-    s.manager:add_filter(pattern)
+    s.filters:add_filter(pattern)
     s.highlighter:highlight()
     s.folder:update_folds()
 end
@@ -49,28 +50,28 @@ end
 
 function M.toggle_filter(filter_id, bufnr)
     local s = M.get_state(bufnr)
-    s.manager:toggle_filter(filter_id)
+    s.filters:toggle_filter(filter_id)
     s.highlighter:highlight()
     s.folder:update_folds()
 end
 
 function M.find_filter_by_pattern(pattern, bufnr)
     local s = M.get_state(bufnr)
-    return s.manager:filter_by_pattern(pattern)
+    return s.filters:filter_by_pattern(pattern)
 end
 
 function M.remove_filter(filter_id, bufnr)
     local s = M.get_state(bufnr)
-    s.manager:remove_filter(filter_id)
+    s.filters:remove_filter(filter_id)
     s.highlighter:highlight()
     s.folder:update_folds()
 end
 
 function M.debug_print_state(bufnr)
     local s = M.get_state(bufnr)
-    print(vim.inspect(s.manager.filters))
+    print(vim.inspect(s.filters.filters))
     print(vim.inspect(s.highlighter.highlighted))
-    print(vim.inspect(s.manager.matched_lines))
+    print(vim.inspect(s.filters.matched_lines))
 end
 
 
