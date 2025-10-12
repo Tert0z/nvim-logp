@@ -14,8 +14,7 @@ function M.get_state(bufnr)
         local highlighter = require('logp.highlighter'):new(filters)
         local folder = require('logp.folder'):new(filters)
         state[bufnr] = {
-            filters = filters
-,
+            filters = filters,
             highlighter = highlighter,
             folder = folder,
             -- TODO: re-enable UI

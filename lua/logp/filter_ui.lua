@@ -19,13 +19,8 @@ local function generate_ui_content(bufnr, filters)
         local status = filter.on and "●" or "○"
         local status_text = filter.on and "ON" or "OFF"
 
-        -- Get color info for this filter
-        local logp = require('logp.colors')
-        local color_group = logp.get_filter_color_group(filter_id)
-        local color_name = color_group:gsub("LogPFilter", "Color")
-
-        local line = string.format("%s #%d: %s (%d matches) [%s] %s",
-            status, filter_id, filter.pattern, #filter.matches, status_text, color_name)
+        local line = string.format("%s #%d: %s (%d matches) [%s]",
+            status, filter_id, filter.pattern, #filter.matches, status_text)
         table.insert(lines, line)
     end
 

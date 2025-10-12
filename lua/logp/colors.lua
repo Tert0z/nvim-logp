@@ -1,4 +1,5 @@
-local M = {}
+local Colors = {}
+Colors.__index = Colors
 
 local filter_colors = {
     { bg = "#FF6B6B", fg = "#FFFFFF", name = "LogPFilter1" },  -- Red
@@ -13,17 +14,42 @@ local filter_colors = {
     { bg = "#85C1E9", fg = "#FFFFFF", name = "LogPFilter10" }, -- Light Blue
 }
 
-function M.get_filter_color(filter_id)
-    local color_index = ((filter_id - 1) % #filter_colors) + 1
+function Colors:new()
+    local track_allocated = {}
+    for i = 1, #filter_colors do
+        track_allocated[i] = false
+    end
+
+    local obj = {
+        allocated = track_allocated,
+    }
+    setmetatable(obj, self)
+    return obj
+end
+
+function Colors:get(color_index)
     return filter_colors[color_index]
 end
 
-function M.get_filter_color_group(filter_id)
-    local color = M.get_filter_color(filter_id)
-    return color.name
+function Colors:next()
+    local color_index = 0
+    for i = 1, #filter_colors do
+        if not self.allocated[i] then
+            color_index = i
+            break
+        end
+    end
+    self.allocated[color_index] = true
+    return filter_colors[color_index], color_index
 end
 
-function M.setup()
+function Colors:free(index)
+    if index and filter_colors[index] then
+        self.allocated[index] = false
+    end
+end
+
+function Colors.setup()
     for _, color in ipairs(filter_colors) do
         vim.api.nvim_set_hl(0, color.name, {
             bg = color.bg,
@@ -33,4 +59,4 @@ function M.setup()
     end
 end
 
-return M
+return Colors
